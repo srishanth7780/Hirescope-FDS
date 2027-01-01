@@ -1,5 +1,5 @@
 
-from fastapi import FastAPI, HTTPException
+from fastapi import APIRouter, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -47,7 +47,10 @@ class Student(BaseModel):
     Certifications: int = Field(ge=0)
 
 
-@app.get("/")
+router = APIRouter()
+
+
+@router.get("/")
 def home():
 
     return {
@@ -56,13 +59,13 @@ def home():
     }
 
 
-@app.get("/branches")
+@router.get("/branches")
 def get_branches():
 
     return {"branches": list(branches)}
 
 
-@app.post("/predict")
+@router.post("/predict")
 def predict(student: Student):
 
     try:
@@ -73,3 +76,7 @@ def predict(student: Student):
             status_code=400,
             detail=str(error)
         )
+
+
+app.include_router(router)
+app.include_router(router, prefix="/api")
