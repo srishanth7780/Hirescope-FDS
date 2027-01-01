@@ -40,7 +40,9 @@ import "./App.css";
 
 const API =
   import.meta.env.VITE_API_URL ||
-  (import.meta.env.PROD ? "/api" : "http://127.0.0.1:8000");
+  (import.meta.env.PROD
+    ? "https://hirescope-p0b7t0ex0-srishanth7780s-projects.vercel.app"
+    : "http://127.0.0.1:8000");
 
 const initial = {
   Branch: "CSE",
