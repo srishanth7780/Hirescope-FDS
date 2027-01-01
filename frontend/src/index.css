@@ -1,0 +1,157 @@
+:root,
+html[data-theme="aurora"] {
+  --bg-deep: #040712;
+  --bg-elevated: #0a1024;
+  --glass-surface: rgba(12, 20, 42, 0.56);
+  --glass-surface-strong: rgba(10, 17, 36, 0.78);
+  --glass-surface-soft: rgba(255, 255, 255, 0.045);
+  --glass-border: rgba(255, 255, 255, 0.13);
+  --glass-border-strong: rgba(125, 211, 252, 0.34);
+  --glass-specular: rgba(255, 255, 255, 0.22);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --accent-primary: #38bdf8;
+  --accent-secondary: #818cf8;
+  --accent-tertiary: #c084fc;
+  --accent-emerald: #34d399;
+  --accent-teal: #2dd4bf;
+  --accent-amber: #fbbf24;
+  --accent-rose: #fb7185;
+
+  --orb-1: rgba(56, 189, 248, 0.38);
+  --orb-2: rgba(99, 102, 241, 0.36);
+  --orb-3: rgba(192, 132, 252, 0.3);
+  --orb-4: rgba(45, 212, 191, 0.24);
+  --cta-grad: linear-gradient(135deg, #06b6d4 0%, #3b82f6 52%, #8b5cf6 100%);
+  --cta-glow: rgba(56, 189, 248, 0.35);
+
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html[data-theme="solaris"] {
+  --bg-deep: #0b0510;
+  --bg-elevated: #170a21;
+  --glass-surface: rgba(28, 12, 38, 0.56);
+  --glass-surface-strong: rgba(22, 9, 32, 0.78);
+  --glass-border-strong: rgba(251, 113, 133, 0.38);
+
+  --accent-primary: #fb7185;
+  --accent-secondary: #f59e0b;
+  --accent-tertiary: #e879f9;
+
+  --orb-1: rgba(244, 63, 94, 0.38);
+  --orb-2: rgba(245, 158, 11, 0.32);
+  --orb-3: rgba(217, 70, 239, 0.34);
+  --orb-4: rgba(99, 102, 241, 0.24);
+  --cta-grad: linear-gradient(135deg, #f43f5e 0%, #f59e0b 55%, #d946ef 100%);
+  --cta-glow: rgba(244, 63, 94, 0.35);
+}
+
+html[data-theme="nebula"] {
+  --bg-deep: #030d0f;
+  --bg-elevated: #061b1f;
+  --glass-surface: rgba(7, 29, 34, 0.56);
+  --glass-surface-strong: rgba(5, 22, 27, 0.78);
+  --glass-border-strong: rgba(52, 211, 153, 0.38);
+
+  --accent-primary: #34d399;
+  --accent-secondary: #22d3ee;
+  --accent-tertiary: #60a5fa;
+
+  --orb-1: rgba(16, 185, 129, 0.38);
+  --orb-2: rgba(6, 182, 212, 0.35);
+  --orb-3: rgba(59, 130, 246, 0.3);
+  --orb-4: rgba(163, 230, 53, 0.2);
+  --cta-grad: linear-gradient(135deg, #10b981 0%, #06b6d4 52%, #3b82f6 100%);
+  --cta-glow: rgba(16, 185, 129, 0.35);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background-color 0.6s ease;
+}
+
+#root {
+  min-height: 100vh;
+  position: relative;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+/* Remove default number spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Custom sleek liquid scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(4, 7, 18, 0.9);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.35), rgba(129, 140, 248, 0.4));
+  border-radius: 999px;
+  border: 2px solid rgba(4, 7, 18, 0.9);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.65), rgba(192, 132, 252, 0.65));
+}
+
+@media print {
+  .bg-stage,
+  .glass-nav,
+  .hero-section,
+  .assessment-panel,
+  .no-print,
+  .glass-footer {
+    display: none !important;
+  }
+
+  body {
+    background: #070b17 !important;
+    color: #f8fafc !important;
+  }
+
+  .workspace-grid {
+    display: block !important;
+  }
+}
